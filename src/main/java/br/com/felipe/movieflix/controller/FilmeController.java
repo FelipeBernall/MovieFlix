@@ -18,6 +18,11 @@ public class FilmeController {
 
     private final FilmeService service;
 
+    @GetMapping("/categoria/{categoriaId}")
+    public ResponseEntity<List<FilmeResponse>> listarFilmesPorCategoria(@PathVariable Long categoriaId) {
+        return ResponseEntity.ok(service.listarFilmesPorCategoria(categoriaId));
+    }
+
     @PutMapping("/{id}")
     public ResponseEntity<FilmeResponse> atualizar(@PathVariable Long id, @Valid @RequestBody FilmeRequest request) {
         return ResponseEntity.ok(service.atualizar(id, request));

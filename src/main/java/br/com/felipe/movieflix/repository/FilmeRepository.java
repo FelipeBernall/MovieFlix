@@ -20,4 +20,7 @@ public interface FilmeRepository extends JpaRepository<Filme, Long> {
     @Override
     @EntityGraph(attributePaths = {"listaCategoria", "listaStreaming"})
     List<Filme> findAll();
+
+    @EntityGraph(attributePaths = {"listaCategoria", "listaStreaming"})
+    List<Filme> findDistinctByListaCategoria_Id(Long categoriaId);
 }

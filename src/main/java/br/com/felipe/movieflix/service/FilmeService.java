@@ -30,6 +30,17 @@ public class FilmeService {
     private final StreamingRepository streamingRepository;
     private final FilmeMapper mapper;
 
+    @Transactional(readOnly = true)
+    public List<FilmeResponse> listarFilmesPorCategoria(Long categoriaId) {
+        if (!categoriaRepository.existsById(categoriaId)) {
+            throw new RecursoNaoEncontradoException("Categoria não encontrada para o id: " + categoriaId);
+        }
+
+        return repository.findDistinctByListaCategoria_Id(categoriaId).stream()
+                .map(mapper::toResponse)
+                .toList();
+    }
+
     @Transactional
     public FilmeResponse atualizar(Long id, FilmeRequest request) {
         Filme filme = buscarPorId(id);
