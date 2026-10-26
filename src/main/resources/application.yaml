@@ -11,10 +11,13 @@ spring:
     password: ${POSTGRES_PASSWORD}
 
   jpa:
-    # Mantém o acesso ao banco restrito à camada de serviço/transações.
     open-in-view: false
     hibernate:
       ddl-auto: validate
 
   flyway:
     enabled: true
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiracao-segundos: ${JWT_EXPIRATION_SECONDS:3600}

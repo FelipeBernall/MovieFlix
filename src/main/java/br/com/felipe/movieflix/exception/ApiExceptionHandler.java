@@ -3,6 +3,7 @@ package br.com.felipe.movieflix.exception;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -27,6 +28,14 @@ public class ApiExceptionHandler {
     ProblemDetail handleRecursoDuplicado(RecursoDuplicadoException exception) {
         ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, exception.getMessage());
         problemDetail.setTitle("Recurso já cadastrado");
+        return problemDetail;
+    }
+
+    @ExceptionHandler(AuthenticationException.class)
+    ProblemDetail handleAutenticacao(AuthenticationException exception) {
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
+                HttpStatus.UNAUTHORIZED, "E-mail ou senha inválidos");
+        problemDetail.setTitle("Não autenticado");
         return problemDetail;
     }
 
