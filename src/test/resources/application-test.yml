@@ -1,0 +1,3 @@
+jwt:
+  secret: ${JWT_TEST_SECRET}
+  expiracao-segundos: 3600
