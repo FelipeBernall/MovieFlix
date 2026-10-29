@@ -45,7 +45,7 @@ public class FilmeController implements FilmeControllerDocs {
 
     @PostMapping
     @Override
-    public FilmeResponse criar (@Valid @RequestBody FilmeRequest request){
-        return ResponseEntity.status(HttpStatus.CREATED).body(service.criar(request)).getBody();
+    public ResponseEntity<FilmeResponse> criar(@Valid @RequestBody FilmeRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.criar(request));
     }
 }

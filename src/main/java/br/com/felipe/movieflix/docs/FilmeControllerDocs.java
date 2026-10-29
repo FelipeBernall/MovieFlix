@@ -64,7 +64,7 @@ public interface FilmeControllerDocs {
 
     @Operation(summary = "Cadastra um novo filme", description = "Operação permitida apenas para usuários ADMIN")
     @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Filme cadastrado com sucesso",
+            @ApiResponse(responseCode = "201", description = "Filme cadastrado com sucesso",
                     content = @Content(schema = @Schema(implementation = FilmeResponse.class))),
             @ApiResponse(responseCode = "400", description = "Dados da requisição inválidos",
                     content = @Content(schema = @Schema(implementation = ProblemDetail.class))),
@@ -77,5 +77,5 @@ public interface FilmeControllerDocs {
             @ApiResponse(responseCode = "409", description = "Já existe um filme com o nome informado",
                     content = @Content(schema = @Schema(implementation = ProblemDetail.class)))
     })
-    FilmeResponse criar(FilmeRequest request);
+    ResponseEntity<FilmeResponse> criar(FilmeRequest request);
 }
