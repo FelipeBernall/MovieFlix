@@ -25,8 +25,6 @@ public class CategoriaController implements CategoriaControllerDocs {
         return ResponseEntity.ok(service.listarCategoriaPorId(id));
     }
 
-
-
     @GetMapping
     @Override
     public ResponseEntity<List<CategoriaResponse>> listarCategorias() {
